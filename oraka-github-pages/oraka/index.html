@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="ORAKA — a community built for players. Discover games, meet players, and climb the leaderboard.">
+  <title>ORAKA — Gaming Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Oraka home"><span class="brand-mark">O</span><span>ORAKA</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#games" class="nav-link">Games</a>
+      <a href="#leaderboard" class="nav-link">Leaderboard</a>
+      <a href="#updates" class="nav-link">Updates</a>
+      <a href="#staff" class="nav-link">Staff</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-quiet btn-small" id="profileButton">My profile</button>
+      <button class="btn btn-light btn-small" id="authButton">Sign in <span>↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> THE ORAKA COMMUNITY</div>
+        <h1>MORE THAN<br>JUST A <span>GAME.</span></h1>
+        <p class="hero-text">A community built for players. Discover games, meet people, share your progress, and make your mark.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#games">Explore games <span>↗</span></a>
+          <button class="btn btn-outline" id="heroJoin">Join the community</button>
+        </div>
+        <div class="hero-footnote"><span class="tiny-line"></span> PLAY TOGETHER. BUILD SOMETHING.</div>
+      </div>
+      <div class="hero-art" aria-label="Abstract monochrome Oraka artwork">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orb-core">O</div>
+        <div class="art-label art-label-top">ORAKA / EST. 2026</div>
+        <div class="art-label art-label-bottom">COMMUNITY<br>FIRST.</div>
+        <div class="art-cross">✳</div>
+      </div>
+      <div class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="stats-strip" aria-label="Community overview">
+      <div><strong id="statPlayers">128</strong><span>COMMUNITY PLAYERS</span></div>
+      <div><strong id="statGames">03</strong><span>FEATURED GAMES</span></div>
+      <div><strong>24/7</strong><span>COMMUNITY SPIRIT</span></div>
+      <div><strong>∞</strong><span>WAYS TO PLAY</span></div>
+    </section>
+
+    <section class="section content-section" id="games">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / DISCOVER</div><h2>FEATURED <span>GAMES</span></h2></div>
+        <p>Find your next favorite experience.<br>Pick a game and jump in.</p>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="section content-section leaderboard-section" id="leaderboard">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 / COMPETE</div><h2>THE <span>LEADERBOARD</span></h2></div>
+        <p>Every player has a story.<br>Make yours count.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>RANK</th><th>PLAYER</th><th>LEVEL</th><th>POINTS</th></tr></thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+      <p class="fine-print">Sample leaderboard data for the website preview. Connect a trusted game/backend API to show real player statistics.</p>
+    </section>
+
+    <section class="section content-section updates-section" id="updates">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / WHAT'S NEW</div><h2>LATEST <span>UPDATES</span></h2></div>
+        <p>News, announcements<br>and things worth knowing.</p>
+      </div>
+      <div class="updates-list" id="updatesList"></div>
+    </section>
+
+    <section class="section content-section staff-section" id="staff">
+      <div class="section-heading">
+        <div><div class="eyebrow">04 / THE PEOPLE</div><h2>MEET THE <span>STAFF</span></h2></div>
+        <p>The people helping<br>keep the community moving.</p>
+      </div>
+      <div class="staff-grid" id="staffGrid"></div>
+    </section>
+
+    <section class="join-banner section">
+      <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+      <h2>READY TO MAKE<br>YOUR <span>MARK?</span></h2>
+      <p>Create a local demo profile and become part of the Oraka community.</p>
+      <button class="btn btn-light" id="bannerJoin">Create your profile <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#home"><span class="brand-mark">O</span><span>ORAKA</span></a>
+    <span>© <span id="year"></span> ORAKA COMMUNITY. ALL RIGHTS RESERVED.</span>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
+
+  <!-- Authentication modal: demo-only local browser profile -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" data-close="authModal" aria-label="Close">×</button>
+      <div class="eyebrow">ORAKA ACCOUNT</div>
+      <h2 id="authTitle">WELCOME <span>BACK.</span></h2>
+      <p class="modal-sub">Create a demo profile or sign in on this browser.</p>
+      <div class="tab-switch"><button class="tab active" data-auth-mode="login">Sign in</button><button class="tab" data-auth-mode="register">Register</button></div>
+      <form id="authForm">
+        <label>Username<input id="usernameInput" name="username" minlength="3" maxlength="18" autocomplete="username" required placeholder="Your player name"></label>
+        <label id="passwordLabel">Password<input id="passwordInput" name="password" type="password" minlength="4" autocomplete="current-password" required placeholder="At least 4 characters"></label>
+        <p class="form-note">Demo only: this prototype stores a profile in this browser. Do not use a real password.</p>
+        <p class="form-error" id="authError" role="alert"></p>
+        <button class="btn btn-light btn-full" type="submit" id="authSubmit">Sign in <span>↗</span></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <section class="modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <button class="modal-close" data-close="profileModal" aria-label="Close">×</button>
+      <div class="eyebrow">PLAYER PROFILE</div>
+      <div class="profile-avatar" id="profileAvatar">?</div>
+      <h2 id="profileTitle">PLAYER <span>PROFILE</span></h2>
+      <p class="profile-handle" id="profileHandle">@guest</p>
+      <div class="profile-stats"><div><strong id="profilePoints">0</strong><span>POINTS</span></div><div><strong id="profileLevel">1</strong><span>LEVEL</span></div><div><strong id="profileStatus">GUEST</strong><span>STATUS</span></div></div>
+      <p class="form-note" id="profileMessage">Sign in to create your local demo profile.</p>
+      <button class="btn btn-outline btn-full" id="signOutButton" hidden>Sign out</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
